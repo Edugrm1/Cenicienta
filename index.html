@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cenicienta</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .background-heart {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 50vmin;
+      height: 50vmin;
+      background: radial-gradient(circle at 30% 30%, #ff7eb9, #ff5ca2);
+      transform: translate(-50%, -50%) rotate(45deg);
+      opacity: 0.2;
+      animation: glow 3s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .background-heart::before,
+    .background-heart::after {
+      content: '';
+      position: absolute;
+      width: 50vmin;
+      height: 50vmin;
+      background: radial-gradient(circle at 30% 30%, #ff7eb9, #ff5ca2);
+      border-radius: 50%;
+    }
+
+    .background-heart::before {
+      top: -25vmin;
+      left: 0;
+    }
+
+    .background-heart::after {
+      left: -25vmin;
+      top: 0;
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        opacity: 0.2;
+        filter: drop-shadow(0 0 10px #ff5ca2);
+      }
+      50% {
+        opacity: 0.4;
+        filter: drop-shadow(0 0 25px #ff5ca2);
+      }
+    }
+
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background: #ff5ca2;
+      transform: rotate(45deg);
+      animation: floatUp 2s ease-out forwards;
+      z-index: 10;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff5ca2;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-100px) scale(1.2) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .phrase {
+      position: fixed;
+      font-size: 2.5vmin;
+      font-weight: bold;
+      color: #d9006c;
+      animation: fadeOut 2s ease-out forwards;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    @keyframes fadeOut {
+      to {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="background-heart"></div>
+
+<audio id="bg-music" loop>
+  <!-- Puedes reemplazar este link con otro audio MP3 si lo deseas -->
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<script>
+  const phrase = "¡Perdon por hacerte sentir mal, te quiero mucho cenicienta! 💖";
+  let musicStarted = false;
+
+  document.addEventListener("click", (e) => {
+    if (!musicStarted) {
+      const music = document.getElementById("bg-music");
+      music.play();
+      musicStarted = true;
+    }
+
+    for (let i = 0; i < 10; i++) {
+      createHeart(e.clientX, e.clientY);
+      createPhrase(e.clientX, e.clientY);
+    }
+  });
+
+  function createHeart(x, y) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = x + (Math.random() * 100 - 50) + "px";
+    heart.style.top = y + (Math.random() * 100 - 50) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+
+  function createPhrase(x, y) {
+    const p = document.createElement("div");
+    p.classList.add("phrase");
+    p.textContent = phrase;
+    p.style.left = x + (Math.random() * 200 - 100) + "px";
+    p.style.top = y + (Math.random() * 200 - 100) + "px";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 2000);
+  }
+</script>
+
+</body>
+</html>
